@@ -2,6 +2,7 @@ package com.example.artcatalog;
 
 import androidx.room.Entity;
 import androidx.room.ForeignKey;
+import androidx.room.Index;
 import androidx.room.PrimaryKey;
 
 @Entity(
@@ -11,30 +12,29 @@ import androidx.room.PrimaryKey;
                 parentColumns = "id",
                 childColumns = "genreId",
                 onDelete = ForeignKey.CASCADE
-        )
+        ),
+        indices = {@Index("genreId")}   // ← убирает предупреждение
 )
 public class Artwork {
 
     @PrimaryKey(autoGenerate = true)
     public int id;
 
-    public int genreId;        // к какому жанру относится
-    public String title;       // название картины
-    public String artist;      // автор
-    public int year;           // год
-    public String description; // короткое описание
-    public String imageUrl;    // ссылка на фото (пока можно "placeholder")
+    public int genreId;
+    public String title;
+    public String artist;
+    public int year;
+    public String description;
+    public String imageName;
 
-    // Пустой конструктор для Room
     public Artwork() {}
 
-    // Удобный конструктор
-    public Artwork(int genreId, String title, String artist, int year, String description, String imageUrl) {
+    public Artwork(int genreId, String title, String artist, int year, String description, String imageName) {
         this.genreId = genreId;
         this.title = title;
         this.artist = artist;
         this.year = year;
         this.description = description;
-        this.imageUrl = imageUrl;
+        this.imageName = imageName;
     }
 }

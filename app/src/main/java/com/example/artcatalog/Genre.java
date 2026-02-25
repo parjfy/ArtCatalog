@@ -3,19 +3,23 @@ package com.example.artcatalog;
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
 
-@Entity
+@Entity(tableName = "genres")
 public class Genre {
 
     @PrimaryKey(autoGenerate = true)
     public int id;
 
     public String name;
+    public String description;
+    public String imageName;   // ← это поле обязательно!
 
-    // ✅ ОБЯЗАТЕЛЬНЫЙ пустой конструктор для Room
+    // Пустой конструктор для Room
     public Genre() {}
 
-    // ✅ конструктор с параметром (чтобы Genre(name) работал)
-    public Genre(String name) {
+    // Конструктор с данными
+    public Genre(String name, String description, String imageName) {
         this.name = name;
+        this.description = description;
+        this.imageName = imageName;
     }
 }

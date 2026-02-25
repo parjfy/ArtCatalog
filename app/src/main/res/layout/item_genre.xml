@@ -1,25 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.cardview.widget.CardView
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="10dp"
+    android:layout_margin="12dp"
     app:cardCornerRadius="24dp"
-    app:cardElevation="12dp"
-    app:cardBackgroundColor="#6200EE">   <!-- цвет как у шапки -->
+    app:cardElevation="10dp"
+    app:cardBackgroundColor="#6200EE"
+    app:cardPreventCornerOverlap="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-        <!-- Картинка -->
+        <!-- Картинка жанра -->
         <ImageView
             android:id="@+id/genreImage"
             android:layout_width="match_parent"
-            android:layout_height="200dp"
-            android:scaleType="centerCrop" />
+            android:layout_height="220dp"
+            android:scaleType="centerCrop"
+            android:adjustViewBounds="true"
+            android:contentDescription="Обложка жанра" />
 
         <!-- Название жанра -->
         <TextView
@@ -29,21 +31,23 @@
             android:textSize="22sp"
             android:textStyle="bold"
             android:textColor="#FFFFFF"
-            android:padding="16dp"
+            android:paddingTop="20dp"
+            android:paddingBottom="8dp"
             android:gravity="center" />
 
-        <!-- Описание (белый шрифт) -->
+        <!-- Описание -->
         <TextView
             android:id="@+id/genreDescription"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textSize="15sp"
-            android:textColor="#FFFFFF"
-            android:paddingLeft="20dp"
-            android:paddingRight="20dp"
-            android:paddingBottom="20dp"
-            android:gravity="center"
-            android:lineSpacingExtra="4dp" />
+            android:textColor="#E0E0E0"
+        android:paddingHorizontal="20dp"
+        android:paddingBottom="24dp"
+        android:gravity="center"
+        android:lineSpacingExtra="4dp"
+        android:maxLines="4"
+        android:ellipsize="end" />
 
     </LinearLayout>
 </androidx.cardview.widget.CardView>

@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+<manifest
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Разрешения для выбора фото из галереи -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
 
     <application
         android:allowBackup="true"
@@ -22,6 +29,16 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity
+            android:name=".QuizActivity"
+            android:exported="false" />
+        <activity
+            android:name=".StylesActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".AccountActivity"
+            android:exported="false" />
 
         <!-- Детальный экран жанров -->
         <activity
@@ -33,7 +50,11 @@
             android:name=".FullImageActivity"
             android:exported="false" />
 
-
+        <activity android:name=".GenreQuizActivity" android:exported="false" />
+        <activity android:name=".GenreGuessQuizActivity" android:exported="false" />
+        <activity
+            android:name=".AuthorGuessQuizActivity"
+            android:exported="false" />
     </application>
 
 </manifest>

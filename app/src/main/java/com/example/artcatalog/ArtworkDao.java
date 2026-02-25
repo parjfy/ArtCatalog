@@ -22,5 +22,6 @@ public interface ArtworkDao {
 
     @Update
     void update(Artwork artwork);
-
+    @Query("SELECT * FROM artwork")
+    List<Artwork> getAllArtworks();
 }

@@ -3,14 +3,14 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:fitsSystemWindows="true">
+    android:layout_height="match_parent">
 
-    <!-- Шапка чуть ниже + центрированный заголовок -->
+    <!-- AppBar с тулбаром -->
     <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/appBarLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingTop="2dp">   <!-- ← этот отступ делает шапку чуть ниже -->
+        android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar">
 
         <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/toolbar"
@@ -18,20 +18,30 @@
             android:layout_height="?attr/actionBarSize"
             android:background="#6200EE"
             app:title="Art Catalog"
-            app:titleTextColor="#FFFFFF"
             app:titleCentered="true"
-        app:navigationIcon="@android:drawable/ic_menu_search"
-        app:menu="@menu/main_menu" />                           <!-- аккаунт справа -->
-
+            app:titleTextColor="#FFFFFF"
+            app:layout_scrollFlags="scroll|enterAlways" />
     </com.google.android.material.appbar.AppBarLayout>
 
-    <!-- Список жанров -->
+    <!-- Основной контент (прокручиваемый список) -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/genreRecyclerView"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:padding="12dp"
         android:clipToPadding="false"
-        app:layout_behavior="@string/appbar_scrolling_view_behavior" />
+        android:padding="12dp"
+        android:paddingBottom="90dp"
+    app:layout_behavior="@string/appbar_scrolling_view_behavior" />
+
+    <!-- Нижняя панель навигации -->
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottom_navigation"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        app:itemIconTint="@color/purple_500"
+        app:itemTextColor="@color/purple_500"
+        app:labelVisibilityMode="labeled"
+        app:menu="@menu/bottom_nav_menu" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/nav_genres"
+        android:icon="@android:drawable/ic_menu_gallery"
+        android:title="Жанры" />
+
+    <item
+        android:id="@+id/nav_quiz"
+    android:icon="@android:drawable/ic_menu_help"
+    android:title="Викторина" />
+
+    <item
+        android:id="@+id/nav_styles"
+        android:icon="@android:drawable/ic_menu_sort_by_size"
+        android:title="Стили" />
+
+    <item
+        android:id="@+id/nav_account"
+        android:icon="@android:drawable/ic_menu_myplaces"
+        android:title="Аккаунт" />
+
+</menu>

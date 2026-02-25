@@ -5,12 +5,11 @@ import androidx.room.RoomDatabase;
 
 @Database(
         entities = {Genre.class, Artwork.class},
-        version = 2,                    // повысили версию!
+        version = 19,                    // ← повысили версию
         exportSchema = false
 )
 public abstract class AppDatabase extends RoomDatabase {
 
     public abstract GenreDao genreDao();
-    public abstract ArtworkDao artworkDao();   // новый DAO
-
+    public abstract ArtworkDao artworkDao();
 }

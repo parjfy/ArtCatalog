@@ -7,8 +7,6 @@ import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
-import androidx.cardview.widget.CardView;
-import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.List;
@@ -17,6 +15,10 @@ public class GenreAdapter extends RecyclerView.Adapter<GenreAdapter.GenreViewHol
 
     private final List<Genre> genres;
     private final OnGenreClickListener listener;
+
+    public interface OnGenreClickListener {
+        void onClick(Genre genre);
+    }
 
     public GenreAdapter(List<Genre> genres, OnGenreClickListener listener) {
         this.genres = genres;
@@ -36,49 +38,20 @@ public class GenreAdapter extends RecyclerView.Adapter<GenreAdapter.GenreViewHol
         Genre genre = genres.get(position);
 
         holder.name.setText(genre.name);
-        holder.description.setText(getShortDescription(genre.name));
+        holder.description.setText(genre.description);
 
-        int imageRes;
+        // Загружаем твою картинку из drawable
+        int resId = holder.itemView.getContext().getResources()
+                .getIdentifier(genre.imageName, "drawable",
+                        holder.itemView.getContext().getPackageName());
 
-        switch (genre.name) {
-            case "Ренессанс":
-                imageRes = R.drawable.mona_lisa;
-                holder.card.setCardBackgroundColor(ContextCompat.getColor(holder.itemView.getContext(), R.color.renaissance));
-                break;
-            case "Барокко":
-                imageRes = R.drawable.night_watch;
-                holder.card.setCardBackgroundColor(ContextCompat.getColor(holder.itemView.getContext(), R.color.barocco));
-                break;
-            case "Импрессионизм":
-                imageRes = R.drawable.impression_sunrise;
-                holder.card.setCardBackgroundColor(ContextCompat.getColor(holder.itemView.getContext(), R.color.impressionism));
-                break;
-            case "Реализм":
-                imageRes = R.drawable.girl_with_peaches;
-                holder.card.setCardBackgroundColor(ContextCompat.getColor(holder.itemView.getContext(), R.color.realism));
-                break;
-            case "Модернизм":
-                imageRes = R.drawable.the_kiss;
-                holder.card.setCardBackgroundColor(ContextCompat.getColor(holder.itemView.getContext(), R.color.modernism));
-                break;
-            default:
-                imageRes = R.drawable.mona_lisa;
+        if (resId != 0) {
+            holder.image.setImageResource(resId);
+        } else {
+            holder.image.setImageResource(android.R.drawable.ic_menu_gallery);
         }
-
-        holder.image.setImageResource(imageRes);
 
         holder.itemView.setOnClickListener(v -> listener.onClick(genre));
-    }
-
-    private String getShortDescription(String name) {
-        switch (name) {
-            case "Ренессанс": return "Возрождение, гармония, реализм";
-            case "Барокко": return "Динамика, пышность, эмоции";
-            case "Импрессионизм": return "Свет, момент, быстрые мазки";
-            case "Реализм": return "Правдивое изображение жизни";
-            case "Модернизм": return "Эксперименты с формой";
-            default: return "";
-        }
     }
 
     @Override
@@ -87,20 +60,14 @@ public class GenreAdapter extends RecyclerView.Adapter<GenreAdapter.GenreViewHol
     }
 
     static class GenreViewHolder extends RecyclerView.ViewHolder {
-        CardView card;
         ImageView image;
         TextView name, description;
 
         public GenreViewHolder(@NonNull View itemView) {
             super(itemView);
-            card = (CardView) itemView;
             image = itemView.findViewById(R.id.genreImage);
             name = itemView.findViewById(R.id.genreName);
             description = itemView.findViewById(R.id.genreDescription);
         }
-    }
-
-    public interface OnGenreClickListener {
-        void onClick(Genre genre);
     }
 }

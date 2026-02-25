@@ -13,6 +13,8 @@ import androidx.annotation.NonNull;
 import androidx.cardview.widget.CardView;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.squareup.picasso.Picasso;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -44,21 +46,32 @@ public class ArtworkAdapter extends RecyclerView.Adapter<ArtworkAdapter.ArtworkV
         holder.artist.setText(artwork.artist + ", " + artwork.year);
         holder.description.setText(artwork.description.isEmpty() ? "" : artwork.description);
 
-        // Загрузка локальной картинки
-        if (!artwork.imageUrl.isEmpty()) {
+        String image = artwork.imageName;
+
+        if (image.startsWith("http") || image.startsWith("https")) {
+            // URL — грузим через Picasso
+            Picasso.get()
+                    .load(image)
+                    .placeholder(android.R.drawable.ic_menu_gallery) // пока грузится
+                    .error(android.R.drawable.ic_menu_gallery)       // если ошибка
+                    .into(holder.image);
+        } else {
+            // Локальная картинка из drawable
             int resId = holder.itemView.getContext().getResources()
-                    .getIdentifier(artwork.imageUrl, "drawable", holder.itemView.getContext().getPackageName());
-            holder.image.setImageResource(resId != 0 ? resId : android.R.drawable.ic_menu_gallery);
+                    .getIdentifier(image, "drawable", holder.itemView.getContext().getPackageName());
+            if (resId != 0) {
+                holder.image.setImageResource(resId);
+            } else {
+                holder.image.setImageResource(android.R.drawable.ic_menu_gallery);
+            }
         }
 
-        // === КОРОТКИЙ КЛИК — ПОЛНОЭКРАННЫЙ ПРОСМОТР ===
         holder.card.setOnClickListener(v -> {
             Intent intent = new Intent(holder.itemView.getContext(), FullImageActivity.class);
-            intent.putExtra("image_name", artwork.imageUrl);
+            intent.putExtra("image_name", image);
             holder.itemView.getContext().startActivity(intent);
         });
 
-        // === ДОЛГОЕ НАЖАТИЕ — Редактировать / Удалить ===
         holder.card.setOnLongClickListener(v -> {
             listener.onLongClick(artwork);
             return true;
